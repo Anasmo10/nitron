@@ -1,0 +1,57 @@
+# Nitron ad — the push + pull bundle (wrist wraps + Figure 8 Strap + gift)
+
+Paid social ad (Instagram / Facebook, 9:16) built from five takes of Ahmad (IMG_7811, 7812, 7815, 7820, 7826, 4 Dec 2026).
+Scripts only in this folder; the footage and renders stay out of the public repo.
+
+## What the takes say (transcribed from his voice)
+| Take | His line | On camera |
+|---|---|---|
+| 7811 | «بتحسّن أداءك وبترفع جودة تمرينك… هالعرض أكيد إلك» | talking |
+| 7812 | «وعنّا معك بكل تمرين» | talking |
+| 7815 | «مشدّ المعصم هو أهم قطعة بتمرين الدفع، بيعطيك ثبات وحماية أكبر» | holds and wears the wrist wraps |
+| 7820 | «الـ Figure 8 Strap أكتر قطعة طلباً بتمارين السحب، إلو كتير استعمالات أهمها بتمارين الضهر» | holds the straps |
+| 7826 | «ومع البكج من نايترون منضيف هدية عشوائية، وهاد كله بسعر خاص لفترة محدودة» | talking |
+
+## Creative direction
+- **The repeated pattern this ad avoids:** every earlier video opened on Ahmad's face under a big headline or question
+  (reels, F8), or on a dark slow-motion build into a purple motion graphic (Injury Breakdown). This ad opens on the
+  **products**, in real time, with no slow motion and no logo intro.
+- **One selling message:** «بكج واحد لأيام الدفع والسحب» — the wraps for push days, the Figure 8 Strap for pull and back
+  days, plus a random gift, at a special price for a limited time.
+- **Audience:** someone who has never heard of Nitron; the product and the reason to care are on screen by 1.2 s.
+- **Background:** client, 4 Dec: Ahmad cut out frame by frame and placed in a dark Nitron studio (black, purple glow).
+
+## Structure (20.93 s, all five takes)
+| Reel s | Take (source s) | Picture | On screen |
+|---|---|---|---|
+| 0.00–2.60 | hook (varies) + voice 7811 0.18–2.78 | see hooks | see hooks |
+| 2.60–6.75 | 7815 0.80–4.95 | medium; punch-in on his wrapped wrist at «بيعطيك ثبات» | swing tag «مشدّ المعصم / لتمارين الدفع»; captions |
+| 6.75–11.68 | 7820 1.10–1.92 + 2.34–6.45 (his 0.5 s pause cut, hidden by a punch-in on the straps) | medium → straps close → wide | swing tag «Figure 8 Strap / لتمارين السحب والضهر»; captions |
+| 11.68–16.60 | 7826 2.38–7.30 | slow push-in | offer card builds on his words: مشدّ معصم + Figure 8 Strap + هدية عشوائية · «سعر خاص · لفترة محدودة» |
+| 16.60–17.91 | 7811 2.74–4.05 | punch-in, he points at the viewer | caption «هالعرض أكيد إلك» |
+| 17.91–20.93 | 7812 0.62–2.60 (voice) | end card | NITRON · bundle thumbnails · **«اطلب البكج برسالة»** · @nitron.sport · «سعر خاص · لفترة محدودة» |
+
+## Hooks (only 0–2.60 s changes; same voice line in all three, so the test isolates the picture)
+- **A — split screen (primary):** top half = the wraps, bottom half = the straps, both live; «يوم الدفع» / «يوم السحب»,
+  then «بكج واحد للتنين» on the seam; the halves part into the first shot. Angle: one bundle covers the whole week.
+- **B — value math:** two live product tiles + a gift tile: «مشدّ معصم + Figure 8 Strap + هدية = بكج واحد بسعر خاص».
+  Angle: the deal.
+- **C — macro pull-out:** starts tight on the wrap in his hand, follows it to his raised wrapped fist, pulls out;
+  «ثبات لرسغك / بكل تمرين دفع». Angle: the product up close.
+
+## Claims
+Only what Ahmad says on camera. No price, discount or stock number is shown (none was given). On-screen labels use
+«ثبات» for the wraps, not «حماية» (no study shows wraps prevent injury); his voice is kept as recorded.
+
+## Export
+H.264 High 4.1, 1080×1920, 30 fps, yuv420p BT.709, CRF 17 (max 10 Mb/s), AAC 48 kHz 192 kb/s stereo, faststart;
+integrated loudness −14 LUFS, true peak ≤ −1.3 dBTP. Captions are burned in (works muted).
+
+## Audio licensing
+Voice: Ahmad's own recording. Music and every effect are synthesised in code by `nitron-kit/sound.py` (no samples, no
+third-party tracks), so the soundtrack is cleared for paid use. The client's own Nitron track was not used (it was lost
+in the session reset; if used later, the client must confirm ad rights).
+
+## Files
+`base.py` (picture), `ml_ad.py` + `matte_ad.py` + `person.sh` (cut-out), `ov/ov.html` + `ov/render_ov.js` (graphics),
+`voice_ad.py` (voice), `sound.json` per hook (effects), `assemble.sh` (mix, loudness, encode), `qa_matte.py` (edge check).
