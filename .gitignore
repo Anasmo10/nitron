@@ -4,3 +4,6 @@
 *.wav
 *.jpg
 *.png
+
+# client deliveries (videos, covers, reports): never in this public repo
+deliver-v2/
