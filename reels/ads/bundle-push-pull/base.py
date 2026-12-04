@@ -94,7 +94,7 @@ def hook_C(f):
     """macro → pull-out on the wrap (7815 2.2–4.8): starts tight on the wrap in his hand, follows it to the raised,
     wrapped fist, then pulls out to the medium shot"""
     t = f / FPS; s = 2.2 + t
-    keys = [(2.2, 640, 1000, 2.7), (3.05, 600, 960, 2.4), (3.45, 380, 800, 2.1), (3.95, 420, 820, 1.75), (4.80, 540, 900, 1.32)]
+    keys = [(2.2, 640, 1100, 2.7), (3.05, 600, 1060, 2.4), (3.45, 380, 860, 2.1), (3.95, 420, 840, 1.75), (4.80, 540, 900, 1.32)]   # v2: the wrap sits higher, clear of the text
     cx, cy, z = lerpk(keys, s); return view(fr('IMG_7815', s), cx, cy, z)
 if __name__ == '__main__':
     what = sys.argv[1]; d = OUT + what; os.makedirs(d, exist_ok=True)

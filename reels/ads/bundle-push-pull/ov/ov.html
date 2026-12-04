@@ -76,7 +76,7 @@ function hookB(t){ // value math: wraps + Figure 8 + gift = one bundle at a spec
   X.restore(); }
 function hookC(t){ // macro on the wrap, pull-out: corner brackets on the wrap, then the benefit
   const kb=win(t,0.0,0.95,0.18);
-  if(kb>0){ X.save(); X.globalAlpha=kb; X.strokeStyle='#fff'; X.lineWidth=7; X.lineCap='round'; const s=1+0.06*Math.sin(t*9), cx=520, cy=980, w=330*s, h=300*s, L=60;
+  if(kb>0){ X.save(); X.globalAlpha=kb; X.strokeStyle='#fff'; X.lineWidth=7; X.lineCap='round'; const s=1+0.06*Math.sin(t*9), cx=560, cy=770, w=270*s, h=250*s, L=60;   // on the wrap (v2)
     [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{ X.beginPath(); X.moveTo(cx+sx*w,cy+sy*h-sy*L); X.lineTo(cx+sx*w,cy+sy*h); X.lineTo(cx+sx*w-sx*L,cy+sy*h); X.stroke(); }); X.restore(); }
   const k1=win(t,0.30,2.42,0.25); if(k1>0) pill('ثبات لرسغك',540,1360,78,k1,{stroke:LIL});
   const k2=win(t,1.05,2.42,0.25); if(k2>0) pill('بكل تمرين دفع',540,1470,46,k2,{bg:'rgba(10,10,12,0.75)',w:800}); }

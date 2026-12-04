@@ -62,6 +62,17 @@ Scripts only in this folder; the footage and renders stay out of the public repo
 Only what Ahmad says on camera. No price, discount or stock number is shown (none was given). On-screen labels use
 «ثبات» for the wraps, not «حماية» (no study shows wraps prevent injury); his voice is kept as recorded.
 
+## Delivered (4 Dec) — `deliver-v2/`
+- `nitron-ad-bundle-A-split-screen-PRIMARY.mp4` (hook A, the one to run first), `nitron-ad-bundle-B-value-math.mp4`,
+  `nitron-ad-bundle-C-wrap-closeup.mp4`: identical from 2.60 s on, so a test isolates the hook.
+- Checks: 628 frames, 30 fps, 20.93 s each; A −14.5 LUFS / −1.3 dBTP, B −14.7 / −1.2, C −14.5 / −1.3. Every caption,
+  tag and card sits between y 230 and 1480 and clear of the right-hand buttons. Hook C v2: the wrap was half under the
+  text in the opening close-up → the camera sits lower so the wrap is in the upper half, brackets on it.
+- **CTA:** Instagram DM (client). In Ads Manager use the «Send Message» button to Instagram Direct; the end card reads
+  «اطلب البكج برسالة» + @nitron.sport.
+- **Logo:** not received (the old file was lost in the reset and the web/Instagram CDN is blocked here) → the end card sets
+  NITRON in type. Swap in the logo when the client sends it (end card only, `ov/ov.html` endcard()).
+
 ## Export
 H.264 High 4.1, 1080×1920, 30 fps, yuv420p BT.709, CRF 17 (max 10 Mb/s), AAC 48 kHz 192 kb/s stereo, faststart;
 integrated loudness −14 LUFS, true peak ≤ −1.3 dBTP. Captions are burned in (works muted).
