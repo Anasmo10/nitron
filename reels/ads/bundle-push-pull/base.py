@@ -1,5 +1,5 @@
-"""Nitron bundle ad — base picture (1080×1920, 30 fps) from the five takes, background kept as shot (client, 4 Dec).
-python3 base.py body | A | B | C      → base/body/NNNNN.jpg (frames 78–627) or base/<hook>/NNNNN.jpg (frames 0–77)
+"""Nitron bundle ad — base picture (1080×1920, 30 fps): Ahmad cut out (cc/<clip>) on the dark Nitron studio (client, 4 Dec).
+python3 base.py body | A | B | C [first last]   → base/body/NNNNN.jpg (frames 78–627) or base/<hook>/NNNNN.jpg (frames 0–77)
 Timeline (reel s): hook 0–2.60 · S1 wraps 2.60–6.75 · S2 Figure 8 6.75–11.68 (pause cut) · S3 offer 11.68–16.60
 · S4 «هالعرض أكيد إلك» 16.60–17.91 · end card 17.91–20.91 (picture under it: 7812)."""
 import cv2, numpy as np, os, sys, json
@@ -83,22 +83,10 @@ def hook_A(f):
     if 960 + dy < 1920: img[960 + dy:1920] = bot[0:960 - dy]
     return img
 def hook_B(f):
-    """value math: the cloth backdrop (7826, blurred, brighter) behind two live product tiles; the overlay draws the
-    tiles' frames, the «+», the gift tile and the result. Tiles: wraps (7815 2.0–4.6) at (60,360) 450×560, straps
-    (7820 1.5–4.1) at (570,360) 450×560."""
+    """value math on the dark studio: the graphics layer draws the product photos, the «+», the gift and the result"""
     t = f / FPS
     bg = backdrop(1080, 1920, 540, 900, 1.15).astype(np.uint8).copy()
-    for (x, y, clip, s0, cx, cy, ap) in [(60, 360, 'IMG_7815', 2.0, 640, 990, 0.0), (570, 360, 'IMG_7820', 1.5, 460, 1000, 0.40)]:
-        k = ez(np.clip((t - ap) / 0.30, 0, 1))
-        if k <= 0: continue
-        tile = view(fr(clip, s0 + t), cx, cy, 1080 / 560, 450, 560, backdrop(450, 560, 225, 120, 0.6))
-        h = int(560 * (0.86 + 0.14 * k)); w = int(450 * (0.86 + 0.14 * k)); tl = cv2.resize(tile, (w, h))
-        xx, yy = x + (450 - w) // 2, y + (560 - h) // 2 + int((1 - k) * 40)
-        m = np.zeros((h, w), np.float32); cv2.rectangle(m, (0, 0), (w - 1, h - 1), 1, -1)
-        r = 34; mm = np.zeros((h, w), np.uint8); cv2.rectangle(mm, (r, 0), (w - r, h), 255, -1); cv2.rectangle(mm, (0, r), (w, h - r), 255, -1)
-        for c in [(r, r), (w - r, r), (r, h - r), (w - r, h - r)]: cv2.circle(mm, c, r, 255, -1, cv2.LINE_AA)
-        a = (mm.astype(np.float32) / 255 * k)[..., None]
-        roi = bg[yy:yy + h, xx:xx + w].astype(np.float32); bg[yy:yy + h, xx:xx + w] = (tl * a + roi * (1 - a)).astype(np.uint8)
+    # (the product tiles are drawn by the graphics layer from the client's photos — client, 4 Dec: never frames from the video)
     if f >= 72:   # quick zoom-through into S1
         u = ez((f - 71) / 7); s1 = s1_open(f); M_ = cv2.getRotationMatrix2D((540, 900), 0, 1 + 0.6 * u); bgz = cv2.warpAffine(bg, M_, (1080, 1920)); return cv2.addWeighted(bgz, 1 - u, s1, u, 0)
     return bg
@@ -111,6 +99,7 @@ def hook_C(f):
 if __name__ == '__main__':
     what = sys.argv[1]; d = OUT + what; os.makedirs(d, exist_ok=True)
     rng = range(HOOK_F, TOTAL_F) if what == 'body' else range(0, HOOK_F)
+    if len(sys.argv) > 3: rng = range(int(sys.argv[2]), int(sys.argv[3]) + 1)   # a part only (e.g. the frames whose cut-out is ready)
     fn = {'body': body_frame, 'A': hook_A, 'B': hook_B, 'C': hook_C}[what]
     for f in rng: cv2.imwrite(f'{d}/{f:05d}.jpg', fn(f), [cv2.IMWRITE_JPEG_QUALITY, 94])
     print(what, len(rng), 'frames')

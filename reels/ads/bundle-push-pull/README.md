@@ -19,7 +19,26 @@ Scripts only in this folder; the footage and renders stay out of the public repo
 - **One selling message:** «بكج واحد لأيام الدفع والسحب» — the wraps for push days, the Figure 8 Strap for pull and back
   days, plus a random gift, at a special price for a limited time.
 - **Audience:** someone who has never heard of Nitron; the product and the reason to care are on screen by 1.2 s.
-- **Background:** client, 4 Dec: Ahmad cut out frame by frame and placed in a dark Nitron studio (black, purple glow).
+- **Background:** Ahmad cut out frame by frame and placed in a dark Nitron studio (black, purple glow behind his head).
+
+## Client notes (4 Dec)
+- **Product images are the client's photos, never frames cut from the video** («do not cut a frame from the video and add
+  to the video again»). Used: the real BIMute wrap photo (`prod/wrap_real.png`, cut out of its grey surface, the thumb
+  loop's hole carved) and the black Figure 8 Strap photo (`prod/straps.png`). They sit on light tiles: black products
+  disappear on the dark studio. The red Figure 8 photo is not used (not in the footage, no colour claim made).
+- **Background:** first «don't clean the background», then «clean it» → two samples (light studio / dark Nitron studio),
+  client chose the dark one, «be very careful about cutting Ahmad».
+
+## Cut-out (careful, for a dark backdrop)
+- BiRefNet-portrait on every second raw frame (`ml_ad.py`, ~17 s/frame here), flow fill + flow-compensated 3-frame median,
+  only the pieces joined to him (the curtain rod at the top is dropped), cracks closed below the chin, unsure edge pixels
+  decided by colour against the cloth, Figure 8 loops carved where ringed by the black strap (not the grey mic, ringed by
+  pink), cloth colour taken out of every edge pixel (`matte_ad.py`).
+- **Skin grow:** warm pixels (a* > 6, b* > 11) touching him are added back (the cloth is neutral: a* ≈ 0, b* 5–8).
+- **No rim light** (`relight.py --no-rim`): the kit's lilac rim read as a glowing halo outside his jacket on the dark studio.
+- **Memory:** the matte's flow cache must be bounded; v0 kept every flow and the model process was killed (15 GB limit).
+- **OpenCV 5 has no Haar cascade** (`relight.py` needs it): use `opencv-python-headless<5`.
+- Inspect with `qa_matte.py` (hair and hands at 1:1 on the studio) and a fixed crop on the fastest move (7815 fist, frames 108–144).
 
 ## Structure (20.93 s, all five takes)
 | Reel s | Take (source s) | Picture | On screen |
@@ -34,7 +53,7 @@ Scripts only in this folder; the footage and renders stay out of the public repo
 ## Hooks (only 0–2.60 s changes; same voice line in all three, so the test isolates the picture)
 - **A — split screen (primary):** top half = the wraps, bottom half = the straps, both live; «يوم الدفع» / «يوم السحب»,
   then «بكج واحد للتنين» on the seam; the halves part into the first shot. Angle: one bundle covers the whole week.
-- **B — value math:** two live product tiles + a gift tile: «مشدّ معصم + Figure 8 Strap + هدية = بكج واحد بسعر خاص».
+- **B — value math:** the two product photos + a gift tile: «مشدّ معصم + Figure 8 Strap + هدية = بكج واحد بسعر خاص».
   Angle: the deal.
 - **C — macro pull-out:** starts tight on the wrap in his hand, follows it to his raised wrapped fist, pulls out;
   «ثبات لرسغك / بكل تمرين دفع». Angle: the product up close.

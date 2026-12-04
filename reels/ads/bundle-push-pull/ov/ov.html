@@ -3,7 +3,7 @@
 @font-face{font-family:InterV;src:url('file:///root/.claude/plugins/synced/f7beef22-58cd-404b-b9dd-fb2264046dd2_99a281da-b2db-45e5-bb8f-504c67586c72/majed-video/video-ad-editor/motion/fonts/Inter-VF.ttf');font-weight:100 900}
 html,body{margin:0;background:transparent}canvas{display:block}
 </style></head><body><canvas id="c" width="1080" height="1920"></canvas>
-<img id="wrap" src="assets/wrap.jpg" style="display:none"><img id="straps" src="assets/straps.jpg" style="display:none">
+<img id="wrap" src="assets/wrap.png" style="display:none"><img id="straps" src="assets/straps.png" style="display:none">
 <script>
 /* Nitron bundle ad — graphics layer (transparent), dark Nitron studio (client, 4 Dec). render(t, variant): variant A|B|C
    changes only 0–2.60 s. Safe area: nothing essential above y 230, below y 1480, or in x ≥ 950 between y 1100 and 1750. */
@@ -46,7 +46,13 @@ function gift(cx,cy,s,col){ X.save(); X.translate(cx,cy); X.fillStyle=col||'#fff
   rr(-s*0.42,-s*0.12,s*0.84,s*0.56,s*0.06); X.fill(); rr(-s*0.48,-s*0.3,s*0.96,s*0.2,s*0.05); X.fill();
   X.fillStyle=PUR; X.fillRect(-s*0.07,-s*0.3,s*0.14,s*0.74);
   X.beginPath(); X.ellipse(-s*0.16,-s*0.4,s*0.16,s*0.09,0.5,0,7); X.ellipse(s*0.16,-s*0.4,s*0.16,s*0.09,-0.5,0,7); X.lineWidth=s*0.06; X.strokeStyle=col||'#fff'; X.stroke(); X.restore(); }
-function thumb(img,x,y,s,k){ if(!img.complete) return; X.save(); X.globalAlpha*=k; rr(x,y,s,s,s*0.18); X.clip(); X.drawImage(img,x,y,s,s); X.restore(); X.save(); X.globalAlpha*=k; X.strokeStyle=LIL; X.lineWidth=3; rr(x,y,s,s,s*0.18); X.stroke(); X.restore(); }
+/* the client's product photo (cut out) on a light tile: black products need a light ground on the dark studio */
+function prodTile(img,x,y,w,h,k,rad){ if(k<=0) return; rad=rad||Math.min(w,h)*0.16; X.save(); X.globalAlpha*=k;
+  shadow(30,0.5); const g=X.createLinearGradient(x,y,x,y+h); g.addColorStop(0,'#FFFFFF'); g.addColorStop(1,'#EFE3F3'); X.fillStyle=g; rr(x,y,w,h,rad); X.fill(); X.shadowColor='transparent';
+  if(img.complete&&img.naturalWidth){ const pad=Math.min(w,h)*0.09, sc=Math.min((w-2*pad)/img.naturalWidth,(h-2*pad)/img.naturalHeight), iw=img.naturalWidth*sc, ih=img.naturalHeight*sc;
+    X.save(); rr(x,y,w,h,rad); X.clip(); X.drawImage(img,x+(w-iw)/2,y+(h-ih)/2,iw,ih); X.restore(); }
+  X.strokeStyle=LIL; X.lineWidth=Math.max(3,w*0.012); rr(x,y,w,h,rad); X.stroke(); X.restore(); }
+function thumb(img,x,y,s,k){ prodTile(img,x,y,s,s,k); }
 const WR=document.getElementById('wrap'), ST=document.getElementById('straps');
 /* ── hooks (0–2.60) ── */
 function hookA(t){ // split screen: top = the wraps (push day), bottom = the Figure 8 straps (pull day); the halves part at 2.33
@@ -60,7 +66,8 @@ function hookA(t){ // split screen: top = the wraps (push day), bottom = the Fig
 function hookB(t){ // value math: wraps + Figure 8 + gift = one bundle at a special price
   const k1=k_in(t,0.0,0.3), k2=k_in(t,0.4,0.3), kp=k_in(t,0.28,0.2), kg=k_in(t,0.9,0.3), kp2=k_in(t,0.78,0.2), kr=k_in(t,1.5,0.3), out=1-pr(t,2.30,2.45);
   X.save(); X.globalAlpha=out;
-  [[60,k1],[570,k2]].forEach(([x,k])=>{ if(k<=0) return; X.save(); X.globalAlpha*=k; X.strokeStyle=LIL; X.lineWidth=5; rr(x+2,362,446,556,34); X.stroke(); X.restore(); });
+  [[60,k1,WR,-0.04],[570,k2,ST,0.04]].forEach(([x,k,img,rot])=>{ if(k<=0) return; X.save(); X.translate(x+225,640+(1-k)*40); X.rotate(rot*(1-ezb(k))*3+rot*0.4); const sc=0.86+0.14*ezb(k); X.scale(sc,sc);
+    prodTile(img,-225,-280,450,560,k,40); X.restore(); });
   if(k1>0) pill('مشدّ معصم',285,972,44,k1); if(k2>0) pill('Figure 8 Strap',795,972,42,k2,{f:LA,dir:'ltr'});
   if(kp>0){ X.save(); X.globalAlpha*=kp; txt('+',540,640,LA,900,110,LIL,'center','ltr'); X.restore(); }
   if(kp2>0){ X.save(); X.globalAlpha*=kp2; txt('+',540,1070,LA,900,100,LIL,'center','ltr'); X.restore(); }

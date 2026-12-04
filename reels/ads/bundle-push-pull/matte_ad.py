@@ -33,6 +33,7 @@ for k in ks:
         nb = [(j, ml(j)) for j in (k - 1, k + 1) if 0 <= j < NRAW and ml(j) is not None]
         a = np.mean([warp(x, j, k) for j, x in nb], axis=0) if nb else None
     if a is not None: AL[k] = a
+    for key in [q for q in FL if min(q) < k - 1]: del FL[key]
 miss = [k for k in range(k0, k1 + 1) if k not in AL]
 if miss: sys.exit(f'no alpha for raw frames {miss[:6]} (ml_ad.py not done there)')
 K9 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))
@@ -52,9 +53,20 @@ def head_box(a):
     rows = np.where((a > 0.5).sum(1) > 20)[0]; top = int(rows[0]) if len(rows) else 300
     return top, top + 420           # hair top → about the chin
 for k in range(k0, k1 + 1):
+    for key in [q for q in FL if min(q) < k - 2]: del FL[key]          # keep only the flows still needed (memory: v0 kept them all)
     nb = [AL[k]] + [warp(AL[j], j, k) for j in (k - 1, k + 1) if j in AL]
     a = np.median(np.stack(nb), axis=0) if len(nb) == 3 else AL[k]
     a = np.clip((a.clip(0, 1) - 0.03) / 0.94, 0, 1); a[:90] = 0; a = only_him(a)
+    # 2b. the model drops skin that is cream like the cloth (his ear, 7815): grow into warm pixels that touch him.
+    #     Cloth: a* ≈ 0, b* 5–8 (neutral); skin and hair: a* 11–17, b* 18–28 (measured, 7815 frame 60).
+    lab_ = cv2.cvtColor(raw(k), cv2.COLOR_BGR2LAB).astype(np.float32); A_, B_ = lab_[..., 1] - 128, lab_[..., 2] - 128
+    warm = ((A_ > 6) & (B_ > 11)).astype(np.uint8)
+    band = cv2.dilate((a > 0.5).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (81, 81)))
+    cand = warm & band & (a < 0.5).astype(np.uint8)
+    n_, lab2 = cv2.connectedComponents(cand | (a > 0.5).astype(np.uint8))
+    body = np.unique(lab2[a > 0.5]); grow = np.isin(lab2, body[body > 0]) & (cand > 0)
+    grow = cv2.morphologyEx(grow.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)).astype(np.float32)
+    a = np.maximum(a, cv2.GaussianBlur(grow, (0, 0), 1.2))
     top, chin = head_box(a)
     cl = cv2.morphologyEx(a, cv2.MORPH_CLOSE, K9); a[chin:] = np.maximum(a[chin:], cl[chin:])
     I = raw(k).astype(np.float32); Bk = extend(I, a)
