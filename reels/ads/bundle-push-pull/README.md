@@ -1,5 +1,24 @@
 # Nitron ad — the push + pull bundle (wrist wraps + Figure 8 Strap + gift)
 
+# v3 — Meta safe zone, product in the middle, liquid glass, music (client, 5 Dec)
+
+Client: «ما بيصير نحط البرودكت out of the box… خارج النقاط الخضراء تبع الميتا ادز… وقت ذكر المنتج يطلع المنتج، بس ما بدي اياه
+يطلع على طرف الشاشة… هوك واضح… نفرغ خلفية المنتج، الليكويد جلاس بشكل أفضل… ساوند افكت وباك جراوند ميوزك».
+- **Safe zone (Meta 9:16 ads):** top 14 %, bottom 35 %, sides 6 % → x 65–1015, y 269–1248. v2 broke it: captions at y 1390 and
+  the product cards against the right edge. v3 keeps everything in x 110–970, y 300–1225 (hook, captions at y 1170, cards,
+  price, end card). Sources: Meta's 2026 unified 9:16 safe zone as summarised by billo.app and adsuploader.com; the Ads Manager
+  safe-zone overlay is the final check.
+- **Product centred:** Ahmad is centred all through (`base_v3.py`); each product rises on his chest, on the word that names it,
+  then leaves so his hands show the real one (wrap 5.93–8.16, straps 10.08–12.60). The bundle builds in a row on his chest.
+- **Liquid glass:** the kit's `glassPane` (blur + slight magnification of the picture behind, top sheen, lit edge). The picture is
+  drawn into the page, so `render_v3.js` writes full frames (no overlay pass). Products are the client's cut-out photos on light glass.
+- **Hook:** starts on his first word with the camera already pulling out (z 1.62 → 1.30 in 0.44 s), his question as a big glass
+  headline (84 px), impact + whoosh. Hook 2 «قطعتين لكل تمرين / من نايترون», hook 3 «عرض لفترة محدودة / قطعتين + هدية» (only
+  0–3.9 s differs). Never «الدفع والسحب» in a headline: the client read it as payment/withdrawal.
+- **Sound:** `music_ad.py` (128 BPM, D minor, bar 8 = 15.00 s = the offer, hit on the end card), 15 LU under the voice, 6 dB
+  ducking, effects on every graphic (`sound_v3.json`). Delivered: `nitron-ad-bundle-v3-MAIN.mp4`, `-hook2-two-pieces`,
+  `-hook3-offer` (23.77 s, −14.5 LUFS, −1.5 dBTP).
+
 # v2 — the natural edit (client, 4–5 Dec), replaces the three-hook version
 
 Client on v1: «No, I want a natural video with motion graphics. As soon as the product is mentioned you should show the product

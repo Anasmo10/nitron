@@ -1,0 +1,33 @@
+"""Nitron bundle ad v2 — the natural edit (client, 4 Dec: «a natural video with motion graphics; as soon as the product is
+mentioned show it; no breaks at the beginning»). His takes in the order he recorded them (client, 5 Dec: «بيبدا الفيديو: حابب تحسّن أداءك وترفع جودة تمرينك؟ هالعرض أكيد إلك.
+قطعتين معك بكل تمرين»), cut only in his pauses, Ahmad cut out
+on the dark Nitron studio. When a product card is on screen the camera eases a little to the right so he sits left of centre
+and the card has room. python3 base_nat.py [first last] → base_nat/NNNNN.jpg (frames 0–685, 22.87 s)."""
+import cv2, numpy as np, os, sys
+sys.path.insert(0, '/home/user/work/ad1'); import base
+OUT = '/home/user/work/ad1/base_v3/'; FPS = 30; TOTAL_F = 713   # 23.77 s
+R, L = 540, 630          # camera x: him centred / him left of centre (a card on the right)
+# (reel start, reel end, clip, src at reel start, camera keys in SRC seconds: (s, cx, cy, z))
+SECTIONS = [   # v3 (client, 5 Dec): Ahmad centred all through; the product shows in the middle of the Meta safe zone, never at an edge
+    (0.00, 3.87, 'IMG_7811', 0.18, [(0.18, R, 840, 1.62), (0.62, R, 900, 1.30), (4.05, R, 900, 1.33)]),   # hook: frame 0 already moving (a fast pull-out)
+    (3.87, 5.85, 'IMG_7812', 0.62, [(0.62, R, 870, 1.38), (2.60, R, 870, 1.42)]),
+    (5.85, 10.00, 'IMG_7815', 0.80, [(0.80, R, 900, 1.30), (4.95, R, 900, 1.34)]),
+    (10.00, 10.82, 'IMG_7820', 1.10, [(1.10, R, 900, 1.30), (1.92, R, 900, 1.32)]),
+    (10.82, 14.93, 'IMG_7820', 2.34, [(2.34, R, 900, 1.38), (6.45, R, 900, 1.42)]),
+    (14.93, 20.75, 'IMG_7826', 2.38, [(2.38, R, 880, 1.30), (8.20, R, 880, 1.37)]),
+    (20.75, 24.00, 'IMG_7826', 8.20, [(8.20, R, 880, 1.37)]),
+]
+OPEN_L = [(0.18, L, 900, 1.30), (4.05, L, 900, 1.33)]   # versions 2 and 3: a card is on the right from the first frame, so he starts left
+def frame(f, open_left=False):
+    t = f / FPS
+    for t0, t1, clip, s0, keys in SECTIONS:
+        if open_left and clip == 'IMG_7811': keys = OPEN_L
+        if t0 - 1e-6 <= t < t1:
+            s = s0 + (t - t0); cx, cy, z = base.lerpk(keys, s); return base.view(base.fr(clip, s), cx, cy, z)
+if __name__ == '__main__':
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]; ol = '--left' in sys.argv
+    out = OUT.rstrip('/') + ('L/' if ol else '/'); os.makedirs(out, exist_ok=True)
+    rng = range(0, 117) if ol else range(0, TOTAL_F)            # --left: only the opening (7811) differs
+    if len(args) > 1: rng = range(int(args[0]), int(args[1]) + 1)
+    for f in rng: cv2.imwrite(f'{out}{f:05d}.jpg', frame(f, ol), [cv2.IMWRITE_JPEG_QUALITY, 94])
+    print(out, len(rng), 'frames')
