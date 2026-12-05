@@ -3,7 +3,7 @@
 @font-face{font-family:InterV;src:url('file:///root/.claude/plugins/synced/f7beef22-58cd-404b-b9dd-fb2264046dd2_99a281da-b2db-45e5-bb8f-504c67586c72/majed-video/video-ad-editor/motion/fonts/Inter-VF.ttf');font-weight:100 900}
 html,body{margin:0;background:transparent}canvas{display:block}
 </style></head><body><canvas id="c" width="1080" height="1920"></canvas>
-<img id="wrap" src="assets/wrap.png" style="display:none"><img id="straps" src="assets/straps.png" style="display:none">
+<img id="wrap" src="assets/wrap.png" style="display:none"><img id="straps" src="assets/straps.png" style="display:none"><img id="logo" src="assets/logo.png" style="display:none">
 <script>
 /* Nitron bundle ad v2, the natural edit — graphics layer (transparent) over Ahmad on the dark Nitron studio.
    Client, 4 Dec: «a natural video with motion graphics; as soon as the product is mentioned show it; no breaks at the beginning».
@@ -57,7 +57,7 @@ function prodTile(img,x,y,w,h,k,rad){ if(k<=0) return; rad=rad||Math.min(w,h)*0.
     X.save(); rr(x,y,w,h,rad); X.clip(); X.drawImage(img,x+(w-iw)/2,y+(h-ih)/2,iw,ih); X.restore(); }
   X.strokeStyle=LIL; X.lineWidth=Math.max(3,w*0.012); rr(x,y,w,h,rad); X.stroke(); X.restore(); }
 function thumb(img,x,y,s,k){ prodTile(img,x,y,s,s,k); }
-const WR=document.getElementById('wrap'), ST=document.getElementById('straps');
+const WR=document.getElementById('wrap'), ST=document.getElementById('straps'), LOGO=document.getElementById('logo');
 function giftTile(x,y,s,k){ if(k<=0) return; X.save(); X.globalAlpha*=k; shadow(30,0.5); X.fillStyle=PUR; rr(x,y,s,s,s*0.16); X.fill(); X.shadowColor='transparent';
   X.strokeStyle=LIL; X.lineWidth=Math.max(3,s*0.012); rr(x,y,s,s,s*0.16); X.stroke(); gift(x+s/2,y+s*0.48,s*0.5); txt('هدية',x+s/2,y+s*0.86,AR,900,s*0.16,'#fff'); X.restore(); }
 /* one product, on the word that names it: the client's photo on a light tile, its name and use under it; springs in from
@@ -106,13 +106,11 @@ function body(t){ if(VARIANT==='P') openP(t); if(VARIANT==='O') openO(t); teaser
   offer(t); caption(t); }
 /* ── end card 20.75–23.77: his own words «اطلبه هلّق», by message on Instagram ── */
 function endcard(t){ const s=20.75; if(t<s) return; const k=ez(pr(t,s,s+0.26)); const u=t-s;
-  X.save(); X.fillStyle=INK; X.fillRect(0,H*(1-k),W,H*k); const g=X.createRadialGradient(540,780,40,540,820,900); g.addColorStop(0,'rgba(118,2,138,0.62)'); g.addColorStop(0.55,'rgba(75,1,88,0.22)'); g.addColorStop(1,'rgba(10,10,12,0)');
+  X.save(); X.fillStyle=INK; X.fillRect(0,H*(1-k),W,H*k); const g=X.createRadialGradient(540,1080,40,540,1120,820);   /* glow under the CTA: the logo sits on black, as on the client's own card */ g.addColorStop(0,'rgba(118,2,138,0.62)'); g.addColorStop(0.55,'rgba(75,1,88,0.22)'); g.addColorStop(1,'rgba(10,10,12,0)');
   X.globalAlpha=k; X.fillStyle=g; X.fillRect(0,H*(1-k),W,H*k); X.restore();
   const a=(d,dur)=>ez(pr(u,d,d+(dur||0.3)));
   const k1=a(0.18), k2=a(0.30), k3=a(0.46), k4=a(0.62), k5=a(0.78);
-  if(k1>0){ X.save(); X.globalAlpha=k1; X.translate(540,560+(1-k1)*30); X.transform(1,0,-0.18,1,0,0); font(LA,900,168); X.textAlign='center'; X.textBaseline='middle'; X.direction='ltr';
-    const wN=X.measureText('N').width, wAll=X.measureText('NITRON').width; X.fillStyle=LIL; X.fillText('N',-wAll/2+wN/2,0); X.fillStyle='#fff'; X.fillText('ITRON',wN/2,0); X.restore();
-    X.save(); X.globalAlpha=k1; try{X.letterSpacing='10px';}catch(e){} txt('FITNESS STORE',540,668,LA,700,30,LIL,'center','ltr'); X.restore(); }
+  if(k1>0){ X.save(); X.globalAlpha=k1; const lw=700, lh=lw*LOGO.naturalHeight/LOGO.naturalWidth; X.drawImage(LOGO,540-lw/2,482+(1-k1)*30,lw,lh); X.restore(); }   // the client's logo (from their end card, 5 Dec), not typed
   if(k2>0){ X.save(); X.globalAlpha=k2; const y=760; thumb(WR,330,y,130,1); thumb(ST,475,y,130,1); X.fillStyle=PUR; rr(620,y,130,130,24); X.fill(); X.strokeStyle=LIL; X.lineWidth=3; rr(620,y,130,130,24); X.stroke(); gift(685,y+72,74); X.restore();
     txt('مشدّ معصم + Figure 8 Strap + هدية',540,960,AR,800,40,'rgba(255,255,255,0.9)'); }
   if(k3>0){ X.save(); X.globalAlpha=k3; X.translate(540,1130); const sc=0.94+0.06*ezb(k3)+0.012*Math.sin(u*6); X.scale(sc,sc); font(AR,900,72); const w=X.measureText('اطلبه هلّق').width+200, h=136;
@@ -124,5 +122,5 @@ function endcard(t){ const s=20.75; if(t<s) return; const k=ez(pr(t,s,s+0.26)); 
     txt(hd,x0+64,1292,LA,700,46,'#fff','left','ltr'); txt('برسالة على إنستغرام',540,1236,AR,700,36,'rgba(255,255,255,0.85)'); X.restore(); }
   if(k5>0){ X.save(); X.globalAlpha=k5; txt('سعر خاص · لفترة محدودة',540,1390,AR,700,36,'#E9C9F2'); X.restore(); } }
 window.render=function(t,v){ VARIANT=v||'N'; X.clearRect(0,0,W,H); body(t); endcard(t); };
-window.ready=()=>document.fonts.ready.then(()=>Promise.all([WR,ST].map(i=>i.complete?1:new Promise(r=>i.onload=r)))).then(()=>{ font(AR,900,40); X.fillText('ا',0,0); font(LA,900,40); X.fillText('a',0,0); return true; });
+window.ready=()=>document.fonts.ready.then(()=>Promise.all([WR,ST,LOGO].map(i=>i.complete?1:new Promise(r=>i.onload=r)))).then(()=>{ font(AR,900,40); X.fillText('ا',0,0); font(LA,900,40); X.fillText('a',0,0); return true; });
 </script></body></html>

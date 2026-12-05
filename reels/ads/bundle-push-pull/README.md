@@ -12,6 +12,10 @@ it's being talked about. Don't put breaks at the beginning (يوم الدفع / 
 - **The product appears on the word that names it**: «قطعتين» → both pieces; «مشدّ المعصم» → the wrap card; «Figure 8 Strap» →
   the straps card; «البكج» → the bundle builds (wrap, straps), «هدية» → the gift, «بسعر خاص» / «لفترة محدودة» → the price band.
   The cards come from the right; from «قطعتين» on the camera keeps him left of centre so nothing covers him.
+- **Logo (5 Dec):** the client sent their end card; the NITRON wordmark + «Fitness STORE» were cut out of it (black →
+  transparent, the «FIGURE 8 STRAP» line left out) to `ov/assets/logo.png` (not committed) and replace the typed name on
+  the end card. The purple glow moved down under the button so the logo sits on black, as on the client's card (on the
+  glow the purple «n» of «Fitness» disappeared).
 - One video (22.87 s): `base_nat.py`, `ov/ov_nat.html`, `voice_nat.py`, `sound/sound_natural.json`, `assemble_nat.sh`.
 
 
