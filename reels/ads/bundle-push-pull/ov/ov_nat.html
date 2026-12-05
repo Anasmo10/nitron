@@ -1,0 +1,114 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Cairo;src:url('file:///root/.claude/plugins/synced/f7beef22-58cd-404b-b9dd-fb2264046dd2_99a281da-b2db-45e5-bb8f-504c67586c72/majed-video/video-ad-editor/motion/fonts/Cairo-VF.ttf');font-weight:200 1000}
+@font-face{font-family:InterV;src:url('file:///root/.claude/plugins/synced/f7beef22-58cd-404b-b9dd-fb2264046dd2_99a281da-b2db-45e5-bb8f-504c67586c72/majed-video/video-ad-editor/motion/fonts/Inter-VF.ttf');font-weight:100 900}
+html,body{margin:0;background:transparent}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<img id="wrap" src="assets/wrap.png" style="display:none"><img id="straps" src="assets/straps.png" style="display:none">
+<script>
+/* Nitron bundle ad v2, the natural edit — graphics layer (transparent) over Ahmad on the dark Nitron studio.
+   Client, 4 Dec: «a natural video with motion graphics; as soon as the product is mentioned show it; no breaks at the beginning».
+   Every product card lands on the word that names it (times = his words on the reel). Safe area: nothing essential above
+   y 230, below y 1480, or in x ≥ 950 between y 1100 and 1750. */
+const C=document.getElementById('c'), X=C.getContext('2d'), W=1080, H=1920;
+const PUR='#76028A', LIL='#C77DDB', INK='#0A0A0C', AR='Cairo', LA='InterV';
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), pr=(t,a,b)=>cl((t-a)/(b-a),0,1), ez=x=>1-Math.pow(1-x,3), ezb=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const k_in=(t,a,d)=>ez(pr(t,a,a+(d||0.25))), win=(t,a,b,d)=>k_in(t,a,d)*(1-pr(t,b-0.18,b));
+function rr(x,y,w,h,r){X.beginPath();X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);X.arcTo(x+w,y+h,x,y+h,r);X.arcTo(x,y+h,x,y,r);X.arcTo(x,y,x+w,y,r);X.closePath();}
+function font(f,w,s){X.font=`${w} ${s}px ${f}`;}
+function tw(txt,f,w,s){font(f,w,s);return X.measureText(txt).width;}
+function txt(s,x,y,f,w,sz,col,al,dir){X.save();font(f,w,sz);X.fillStyle=col;X.textAlign=al||'center';X.textBaseline='middle';X.direction=dir||'rtl';X.fillText(s,x,y);X.restore();}
+function shadow(b,o){X.shadowColor=`rgba(0,0,0,${o||0.45})`;X.shadowBlur=b;X.shadowOffsetY=b/3;}
+/* a solid purple pill with white text (labels, badges) */
+function pill(s,cx,cy,sz,k,opt){ if(k<=0) return; opt=opt||{}; const f=opt.f||AR, w=tw(s,f,opt.w||900,sz)+sz*1.3, h=sz*1.75;
+  X.save(); X.globalAlpha*=Math.min(1,k*1.4); X.translate(cx,cy+(1-k)*24); const sc=0.92+0.08*k; X.scale(sc,sc);
+  shadow(24,0.4); X.fillStyle=opt.bg||PUR; rr(-w/2,-h/2,w,h,h/2); X.fill(); X.shadowColor='transparent';
+  if(opt.stroke){X.strokeStyle=opt.stroke;X.lineWidth=3;rr(-w/2+1.5,-h/2+1.5,w-3,h-3,h/2-1.5);X.stroke();}
+  txt(s,0,sz*0.04,f,opt.w||900,sz,opt.col||'#fff','center',opt.dir||'rtl'); X.restore(); return w; }
+/* a swing tag: the product's name on a purple tag with a punched hole, swinging in from its string */
+function tag(title,sub,x,y,k,latin){ if(k<=0) return; const tW=Math.max(tw(title,latin?LA:AR,900,latin?50:54),tw(sub,AR,700,34))+120, tH=150;
+  X.save(); X.globalAlpha*=Math.min(1,k*1.5); X.translate(x,y); X.rotate((1-ezb(k))*-0.22);
+  shadow(30,0.5); X.fillStyle=PUR; X.beginPath(); X.moveTo(-tW,24); X.lineTo(-tW,tH-22); X.arcTo(-tW,tH,-tW+22,tH,22); X.lineTo(-58,tH); X.lineTo(0,tH-48); X.lineTo(0,48); X.lineTo(-58,0); X.lineTo(-tW+22,0); X.arcTo(-tW,0,-tW,22,22); X.closePath(); X.fill();
+  X.shadowColor='transparent'; X.fillStyle='rgba(0,0,0,0.55)'; X.beginPath(); X.arc(-36,tH/2,11,0,7); X.fill(); X.strokeStyle=LIL; X.lineWidth=3; X.beginPath(); X.arc(-36,tH/2,11,0,7); X.stroke();
+  txt(title,-72,48,latin?LA:AR,900,latin?50:54,'#fff','right',latin?'ltr':'rtl');
+  txt(sub,-72,106,AR,700,34,'#E9C9F2','right'); X.restore(); }
+/* captions: his words, one short phrase at a time, keywords in lilac, on a dark pill */
+const CAPS=[[0.10,1.24,'حابب تحسّن أداءك',['أداءك']],[1.56,2.50,'وترفع جودة تمرينك؟',['تمرينك']],[2.64,3.80,'هالعرض أكيد إلك',['إلك']],
+ [3.95,4.85,'قطعتين',['قطعتين']],[4.97,5.78,'معك بكل تمرين',['تمرين']],
+ [6.91,7.47,'هو أهم قطعة',[]],[7.47,8.12,'بتمرين الدفع',['الدفع']],[8.27,9.00,'بيعطيك ثبات',['ثبات']],[9.41,9.92,'وحماية أكبر',[]],
+ [10.88,11.80,'أكتر قطعة طلباً',[]],[11.80,12.57,'بتمارين السحب',['السحب']],[12.57,13.62,'إلو كتير استعمالات',[]],[13.62,14.86,'أهمها بتمارين الضهر',['الضهر']],
+ [15.01,16.43,'ومع البكج من نايترون',['البكج']],[16.43,17.40,'منضيف هدية عشوائية',['هدية']],[17.67,18.95,'وهاد كله بسعر خاص',['سعر','خاص']],[19.07,19.80,'لفترة محدودة',['محدودة']]];
+function caption(t){ for(const [a,b,s,hot] of CAPS){ if(t<a-0.02||t>b) continue; const k=k_in(t,a-0.02,0.12)*(1-pr(t,b-0.08,b)); if(k<=0) return;
+  const sz=56, y=1390; font(AR,800,sz); const words=s.split(' '); const sp=X.measureText(' ').width; const ws=words.map(w=>X.measureText(w).width);
+  const latinRun=/[A-Za-z]/.test(s); const totW=latinRun?X.measureText(s).width:ws.reduce((p,q)=>p+q,0)+sp*(words.length-1); const padX=34, h=92;
+  X.save(); X.globalAlpha=k; X.fillStyle='rgba(10,10,12,0.72)'; rr(540-totW/2-padX,y-h/2,totW+2*padX,h,26); X.fill(); X.strokeStyle='rgba(199,125,219,0.45)'; X.lineWidth=2; rr(540-totW/2-padX,y-h/2,totW+2*padX,h,26); X.stroke();
+  if(latinRun){ const pre=s.slice(0,s.indexOf('Figure')), lat='Figure 8 Strap'; const pw=X.measureText(pre).width, lw=X.measureText(lat).width; // RTL: the Arabic prefix on the right
+    txt(pre.trim(),540+totW/2,y+2,AR,800,sz,'#fff','right'); txt(lat,540+totW/2-pw,y+2,AR,800,sz,LIL,'right','ltr'); }
+  else { let x=540+totW/2; words.forEach((w,i)=>{ const hotw=hot.some(h=>w.includes(h)); txt(w,x,y+2,AR,800,sz,hotw?LIL:'#fff','right'); x-=ws[i]+sp; }); }
+  X.restore(); return; } }
+/* the gift icon (a drawn box with a ribbon) */
+function gift(cx,cy,s,col){ X.save(); X.translate(cx,cy); X.fillStyle=col||'#fff'; X.strokeStyle=col||'#fff'; X.lineWidth=s*0.07;
+  rr(-s*0.42,-s*0.12,s*0.84,s*0.56,s*0.06); X.fill(); rr(-s*0.48,-s*0.3,s*0.96,s*0.2,s*0.05); X.fill();
+  X.fillStyle=PUR; X.fillRect(-s*0.07,-s*0.3,s*0.14,s*0.74);
+  X.beginPath(); X.ellipse(-s*0.16,-s*0.4,s*0.16,s*0.09,0.5,0,7); X.ellipse(s*0.16,-s*0.4,s*0.16,s*0.09,-0.5,0,7); X.lineWidth=s*0.06; X.strokeStyle=col||'#fff'; X.stroke(); X.restore(); }
+/* the client's product photo (cut out) on a light tile: black products need a light ground on the dark studio */
+function prodTile(img,x,y,w,h,k,rad){ if(k<=0) return; rad=rad||Math.min(w,h)*0.16; X.save(); X.globalAlpha*=k;
+  shadow(30,0.5); const g=X.createLinearGradient(x,y,x,y+h); g.addColorStop(0,'#FFFFFF'); g.addColorStop(1,'#EFE3F3'); X.fillStyle=g; rr(x,y,w,h,rad); X.fill(); X.shadowColor='transparent';
+  if(img.complete&&img.naturalWidth){ const pad=Math.min(w,h)*0.09, sc=Math.min((w-2*pad)/img.naturalWidth,(h-2*pad)/img.naturalHeight), iw=img.naturalWidth*sc, ih=img.naturalHeight*sc;
+    X.save(); rr(x,y,w,h,rad); X.clip(); X.drawImage(img,x+(w-iw)/2,y+(h-ih)/2,iw,ih); X.restore(); }
+  X.strokeStyle=LIL; X.lineWidth=Math.max(3,w*0.012); rr(x,y,w,h,rad); X.stroke(); X.restore(); }
+function thumb(img,x,y,s,k){ prodTile(img,x,y,s,s,k); }
+const WR=document.getElementById('wrap'), ST=document.getElementById('straps');
+function giftTile(x,y,s,k){ if(k<=0) return; X.save(); X.globalAlpha*=k; shadow(30,0.5); X.fillStyle=PUR; rr(x,y,s,s,s*0.16); X.fill(); X.shadowColor='transparent';
+  X.strokeStyle=LIL; X.lineWidth=Math.max(3,s*0.012); rr(x,y,s,s,s*0.16); X.stroke(); gift(x+s/2,y+s*0.48,s*0.5); txt('هدية',x+s/2,y+s*0.86,AR,900,s*0.16,'#fff'); X.restore(); }
+/* one product, on the word that names it: the client's photo on a light tile, its name and use under it; springs in from
+   the right, floats, leaves when he moves on */
+function card(img,name,sub,latin,t,t0,t1){ const k=ezb(pr(t,t0,t0+0.38)), o=1-ez(pr(t,t1-0.25,t1)); if(t<t0||o<=0) return;
+  const x=612, y=330, s=390, fl=Math.sin((t-t0)*2.2)*4;
+  X.save(); X.globalAlpha=Math.min(1,pr(t,t0,t0+0.15)*1.0)*o; X.translate(x+s/2+(1-k)*140+o*0+(1-o)*80, y+s/2+fl); X.rotate((1-k)*0.10); const sc=0.88+0.12*k; X.scale(sc,sc);
+  prodTile(img,-s/2,-s/2,s,s,1,56); X.restore();
+  const kl=ez(pr(t,t0+0.18,t0+0.45))*o; if(kl>0){ X.save(); X.globalAlpha=kl; pill(name,x+s/2,y+s+62,latin?44:48,kl,latin?{f:LA,dir:'ltr'}:{});
+    txt(sub,x+s/2,y+s+128,AR,700,32,'#F1D9F7'); X.restore(); } }
+/* «قطعتين معك بكل تمرين»: the two pieces the moment he says «قطعتين» (the gift comes later, when he says it) */
+function teaser(t){ const t0=3.95, t1=5.82; if(t<t0||t>t1) return; const o=1-ez(pr(t,t1-0.22,t1));
+  [[WR,0],[ST,0.14]].forEach(([img,d],i)=>{ const k=ezb(pr(t,t0+d,t0+d+0.34)); if(k<=0) return; const s=300, x=690, y=360+i*370;
+    X.save(); X.globalAlpha=Math.min(1,pr(t,t0+d,t0+d+0.12))*o; X.translate(x+s/2+(1-k)*130,y+s/2+Math.sin((t-t0)*2.2+i)*3); const sc=0.85+0.15*k; X.scale(sc,sc);
+    prodTile(img,-s/2,-s/2,s,s,1,46); X.restore();
+    if(i>0){ X.save(); X.globalAlpha=Math.min(1,k)*o; txt('+',x+s/2,y-36,LA,900,56,LIL,'center','ltr'); X.restore(); } }); }
+/* «ومع البكج… هدية… بسعر خاص لفترة محدودة»: the bundle builds on his words */
+function offer(t){ const t1=19.82; if(t<15.01||t>t1) return; const o=1-ez(pr(t,t1-0.22,t1));
+  const items=[[WR,15.01],[ST,15.25],[null,16.61]];
+  items.forEach(([img,t0],i)=>{ const k=ezb(pr(t,t0,t0+0.34)); if(k<=0) return; const s=230, x=720, y=330+i*262;
+    X.save(); X.globalAlpha=Math.min(1,pr(t,t0,t0+0.12))*o; X.translate(x+s/2+(1-k)*120,y+s/2+Math.sin((t-t0)*2.2+i)*3); const sc=0.85+0.15*k; X.scale(sc,sc);
+    if(img) prodTile(img,-s/2,-s/2,s,s,1,38); else giftTile(-s/2,-s/2,s,1); X.restore();
+    if(i>0){ X.save(); X.globalAlpha=Math.min(1,k)*o; txt('+',x+s/2,y-16,LA,900,48,LIL,'center','ltr'); X.restore(); } });
+  const kb=ez(pr(t,17.67,17.97))*o, kl=ez(pr(t,19.07,19.37));
+  if(kb>0){ const s1='سعر خاص', s2='  ·  لفترة محدودة'; font(AR,900,58); const w1=X.measureText(s1).width; font(AR,800,46); const w2=X.measureText(s2).width*kl;
+    const w=w1+w2+90, h=104, cx=540, cy=1205; X.save(); X.globalAlpha=Math.min(1,kb*1.4); X.translate(cx,cy+(1-kb)*24); shadow(30,0.5); X.fillStyle=PUR; rr(-w/2,-h/2,w,h,h/2); X.fill(); X.shadowColor='transparent';
+    X.strokeStyle=LIL; X.lineWidth=3; rr(-w/2+1.5,-h/2+1.5,w-3,h-3,h/2-1.5); X.stroke();
+    txt(s1,w/2-45,3,AR,900,58,'#fff','right'); if(kl>0){ X.save(); X.globalAlpha*=kl; txt(s2,w/2-45-w1,5,AR,800,46,'#F1D9F7','right'); X.restore(); } X.restore(); } }
+function body(t){ teaser(t);
+  card(WR,'مشدّ المعصم','لتمارين الدفع',false,t,5.93,9.98);
+  card(ST,'Figure 8 Strap','لتمارين السحب والضهر',true,t,10.08,14.90);
+  offer(t); caption(t); }
+/* ── end card 19.85–22.87: one action, message us on Instagram ── */
+function endcard(t){ const s=19.85; if(t<s) return; const k=ez(pr(t,s,s+0.26)); const u=t-s;
+  X.save(); X.fillStyle=INK; X.fillRect(0,H*(1-k),W,H*k); const g=X.createRadialGradient(540,780,40,540,820,900); g.addColorStop(0,'rgba(118,2,138,0.62)'); g.addColorStop(0.55,'rgba(75,1,88,0.22)'); g.addColorStop(1,'rgba(10,10,12,0)');
+  X.globalAlpha=k; X.fillStyle=g; X.fillRect(0,H*(1-k),W,H*k); X.restore();
+  const a=(d,dur)=>ez(pr(u,d,d+(dur||0.3)));
+  const k1=a(0.18), k2=a(0.30), k3=a(0.46), k4=a(0.62), k5=a(0.78);
+  if(k1>0){ X.save(); X.globalAlpha=k1; X.translate(540,560+(1-k1)*30); X.transform(1,0,-0.18,1,0,0); font(LA,900,168); X.textAlign='center'; X.textBaseline='middle'; X.direction='ltr';
+    const wN=X.measureText('N').width, wAll=X.measureText('NITRON').width; X.fillStyle=LIL; X.fillText('N',-wAll/2+wN/2,0); X.fillStyle='#fff'; X.fillText('ITRON',wN/2,0); X.restore();
+    X.save(); X.globalAlpha=k1; try{X.letterSpacing='10px';}catch(e){} txt('FITNESS STORE',540,668,LA,700,30,LIL,'center','ltr'); X.restore(); }
+  if(k2>0){ X.save(); X.globalAlpha=k2; const y=760; thumb(WR,330,y,130,1); thumb(ST,475,y,130,1); X.fillStyle=PUR; rr(620,y,130,130,24); X.fill(); X.strokeStyle=LIL; X.lineWidth=3; rr(620,y,130,130,24); X.stroke(); gift(685,y+72,74); X.restore();
+    txt('مشدّ معصم + Figure 8 Strap + هدية',540,960,AR,800,40,'rgba(255,255,255,0.9)'); }
+  if(k3>0){ X.save(); X.globalAlpha=k3; X.translate(540,1130); const sc=0.94+0.06*ezb(k3)+0.012*Math.sin(u*6); X.scale(sc,sc); font(AR,900,64); const w=X.measureText('اطلب البكج برسالة').width+190, h=130;
+    shadow(40,0.55); X.fillStyle=PUR; rr(-w/2,-h/2,w,h,h/2); X.fill(); X.shadowColor='transparent'; X.strokeStyle=LIL; X.lineWidth=4; rr(-w/2+2,-h/2+2,w-4,h-4,h/2-2); X.stroke();
+    txt('اطلب البكج برسالة',w/2-60,4,AR,900,64,'#fff','right');
+    X.save(); X.translate(-w/2+78,2); X.rotate(-0.42); X.fillStyle='#fff'; X.beginPath(); X.moveTo(-30,-24); X.lineTo(34,0); X.lineTo(-30,24); X.lineTo(-18,0); X.closePath(); X.fill(); X.restore(); X.restore(); }
+  if(k4>0){ X.save(); X.globalAlpha=k4; const hd='@nitron.sport'; font(LA,700,46); const w=X.measureText(hd).width; const x0=540-(w+64)/2;
+    X.strokeStyle='#fff'; X.lineWidth=4.5; rr(x0,1268,44,44,13); X.stroke(); X.beginPath(); X.arc(x0+22,1290,10,0,7); X.stroke(); X.fillStyle='#fff'; X.beginPath(); X.arc(x0+34,1278,3,0,7); X.fill();
+    txt(hd,x0+64,1292,LA,700,46,'#fff','left','ltr'); X.restore(); }
+  if(k5>0){ X.save(); X.globalAlpha=k5; txt('سعر خاص · لفترة محدودة',540,1390,AR,700,36,'#E9C9F2'); X.restore(); } }
+window.render=function(t){ X.clearRect(0,0,W,H); body(t); endcard(t); };
+window.ready=()=>document.fonts.ready.then(()=>Promise.all([WR,ST].map(i=>i.complete?1:new Promise(r=>i.onload=r)))).then(()=>{ font(AR,900,40); X.fillText('ا',0,0); font(LA,900,40); X.fillText('a',0,0); return true; });
+</script></body></html>

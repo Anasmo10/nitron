@@ -1,5 +1,20 @@
 # Nitron ad — the push + pull bundle (wrist wraps + Figure 8 Strap + gift)
 
+# v2 — the natural edit (client, 4–5 Dec), replaces the three-hook version
+
+Client on v1: «No, I want a natural video with motion graphics. As soon as the product is mentioned you should show the product
+it's being talked about. Don't put breaks at the beginning (يوم الدفع / يوم السحب), that's wrong», then «انت ملخبط بين اللقطات…
+بيبدا الفيديو هيك: حابب تحسّن أداءك وترفع جودة تمرينك؟ هالعرض أكيد إلك. قطعتين معك بكل تمرين».
+- **His takes in the order he recorded them** (7811 → 7812 → 7815 → 7820 → 7826): it is one continuous message. v1 had moved
+  «هالعرض أكيد إلك» to the end and put 7812 under the end card. Corrected transcript: 7811 «حابب تحسّن أداءك وترفع جودة تمرينك؟
+  هالعرض أكيد إلك», 7812 «قطعتين معك بكل تمرين» (Whisper had «بتحسّن…» and «وعنّا معك…»).
+- **No constructed opening**: no split screen, no value-math board, no macro; it starts on his first word (0.10 s).
+- **The product appears on the word that names it**: «قطعتين» → both pieces; «مشدّ المعصم» → the wrap card; «Figure 8 Strap» →
+  the straps card; «البكج» → the bundle builds (wrap, straps), «هدية» → the gift, «بسعر خاص» / «لفترة محدودة» → the price band.
+  The cards come from the right; from «قطعتين» on the camera keeps him left of centre so nothing covers him.
+- One video (22.87 s): `base_nat.py`, `ov/ov_nat.html`, `voice_nat.py`, `sound/sound_natural.json`, `assemble_nat.sh`.
+
+
 Paid social ad (Instagram / Facebook, 9:16) built from five takes of Ahmad (IMG_7811, 7812, 7815, 7820, 7826, 4 Dec 2026).
 Scripts only in this folder; the footage and renders stay out of the public repo.
 
