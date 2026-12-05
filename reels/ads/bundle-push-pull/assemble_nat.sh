@@ -1,11 +1,11 @@
 #!/bin/bash
 # Nitron bundle ad: picture (base/<hook> 0–77 + base/body 78–627) + graphics (ovr/...) + voice + music/effects bed
 # → loudness −14 LUFS / −1.5 dBTP → H.264 1080×1920 30 fps, AAC 48 kHz 192 kb/s, faststart.   usage: assemble_nat.sh <out.mp4>  (v2, the natural edit)
-set -e; OUT=$1; W=/home/user/work/ad1; T=$W/comp/nat; rm -rf $T; mkdir -p $T/b $T/o
-for i in $(seq 0 685); do f=$(printf %05d $i)
-  ln -s $W/base_nat/$f.jpg $T/b/$f.jpg; ln -s $W/ovr_nat/$f.png $T/o/$f.png; done
-DUR=22.867
-ffmpeg -v error -y -i $W/snd2/voice.wav -i $W/snd2/sfx.wav -filter_complex "[0:a]aresample=48000,pan=stereo|c0=c0|c1=c0[v];[1:a]aresample=48000[b];[v][b]amix=inputs=2:duration=longest:normalize=0,atrim=0:$DUR,afade=t=out:st=$(python3 -c "print($DUR-0.5)"):d=0.5" -ar 48000 $T/mix.wav
+set -e; V=$1; OUT=$2; W=/home/user/work/ad1; T=$W/comp/nat$V; rm -rf $T; mkdir -p $T/b $T/o   # V = N (as cut) | P (products from the first second) | O (offer from the first second)
+for i in $(seq 0 712); do f=$(printf %05d $i); B=base_nat; O=ovr_nat; if [ $i -le 116 ] && [ $V != N ]; then B=base_natL; O=ovr_nat$V; fi
+  ln -s $W/$B/$f.jpg $T/b/$f.jpg; ln -s $W/$O/$f.png $T/o/$f.png; done
+DUR=23.767
+ffmpeg -v error -y -i $W/snd2/voice.wav -i $W/snd2/$V/sfx.wav -filter_complex "[0:a]aresample=48000,pan=stereo|c0=c0|c1=c0[v];[1:a]aresample=48000[b];[v][b]amix=inputs=2:duration=longest:normalize=0,atrim=0:$DUR,afade=t=out:st=$(python3 -c "print($DUR-0.5)"):d=0.5" -ar 48000 $T/mix.wav
 J=$(ffmpeg -hide_banner -nostats -i $T/mix.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json" -f null - 2>&1 | python3 -c "import sys,json,re;s=sys.stdin.read();print(json.dumps(json.loads(re.findall(r'\{[^{}]*\}',s)[-1])))")
 read II TP LRA TH < <(python3 -c "import json;d=json.loads('$J');print(d['input_i'],d['input_tp'],d['input_lra'],d['input_thresh'])")
 ffmpeg -v error -y -i $T/mix.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$II:measured_TP=$TP:measured_LRA=$LRA:measured_thresh=$TH:linear=true" -ar 48000 $T/mix_norm.wav

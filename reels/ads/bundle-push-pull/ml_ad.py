@@ -3,7 +3,7 @@ is on screen, plus each range's last frame. Alpha stays in raw space: ml/<clip>/
 python3 ml_ad.py [clip ...]     (extra raw frame numbers can be forced with clip:k,k,k)"""
 import os, sys, time, numpy as np, cv2, onnxruntime as ort
 B = '/home/user/work/ad1'
-RANGES = {'IMG_7815': (0.45, 4.97), 'IMG_7820': (1.05, 6.47), 'IMG_7826': (2.30, 7.35), 'IMG_7811': (0.10, 4.08), 'IMG_7812': (0.55, 2.65)}   # v2 natural order: all of 7811 and 7812 on screen
+RANGES = {'IMG_7815': (0.45, 4.97), 'IMG_7820': (1.05, 6.47), 'IMG_7826': (2.30, 8.25), 'IMG_7811': (0.10, 4.08), 'IMG_7812': (0.55, 2.65)}   # v2 natural order: all of 7811 and 7812 on screen
 so = ort.SessionOptions(); so.intra_op_num_threads = 4; so.enable_cpu_mem_arena = False; so.enable_mem_pattern = False
 s = ort.InferenceSession('/root/.rembg/models/birefnet-portrait.onnx', so, providers=['CPUExecutionProvider']); inp = s.get_inputs()[0].name
 mean, std = np.array([0.485, 0.456, 0.406], np.float32), np.array([0.229, 0.224, 0.225], np.float32)

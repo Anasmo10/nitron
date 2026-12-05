@@ -87,6 +87,14 @@ for k in range(k0, k1 + 1):
             r = (lab[y0:y1, x0:x1] == i).astype(np.uint8); ring = cv2.dilate(r, K15) - r
             if ring.sum() and V[y0:y1, x0:x1][ring > 0].mean() < 105: hole[y0:y1, x0:x1][r > 0] = 1   # ringed by the black strap (the mic is ringed by the pink hoodie)
         hole = cv2.GaussianBlur(cv2.dilate(hole, None), (0, 0), 1.5); a = a * (1 - hole)
+    # 7. false holes: small enclosed gaps in the mask whose pixels are dark (trousers or jacket behind a hand, a strap loop
+    #    over the jacket) are him, not the cloth: filled. Real gaps (the white cloth between arm and body) stay open.
+    hsv_v = cv2.cvtColor(raw(k), cv2.COLOR_BGR2HSV)[..., 2]
+    m_ = (a < 0.5).astype(np.uint8); n_, lab3, st3, _ = cv2.connectedComponentsWithStats(m_)
+    for i in range(1, n_):
+        x, y, w, h, ar = st3[i]
+        if ar > 2500 or x == 0 or y == 0 or x + w >= 1080 or y + h >= 1920: continue
+        if np.median(hsv_v[lab3 == i]) < 150: a[cv2.dilate((lab3 == i).astype(np.uint8), None, iterations=2) > 0] = 1.0
     A = a[..., None]
     Fc = np.clip((I - (1 - A) * Bk) / np.maximum(A, 0.12), 0, 255)
     edge = cv2.GaussianBlur(((a > 0.01) & (a < 0.985)).astype(np.float32), (0, 0), 1.0)[..., None]

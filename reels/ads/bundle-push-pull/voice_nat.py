@@ -1,8 +1,8 @@
 """Nitron bundle ad — his voice track: each piece cut in his pauses, 12 ms fades, every piece at the same speech level."""
 import numpy as np, subprocess, json, wave
 SR=48000; B='/home/user/work/ad1'
-SEG=[(0.00,'IMG_7811',0.18,4.05),(3.87,'IMG_7812',0.62,2.60),(5.85,'IMG_7815',0.80,4.95),(10.00,'IMG_7820',1.10,1.92),(10.82,'IMG_7820',2.34,6.45),(14.93,'IMG_7826',2.38,7.30)]   # v2: his recorded order
-T=22.87+0.8; out=np.zeros(int(T*SR))
+SEG=[(0.00,'IMG_7811',0.18,4.05),(3.87,'IMG_7812',0.62,2.60),(5.85,'IMG_7815',0.80,4.95),(10.00,'IMG_7820',1.10,1.92),(10.82,'IMG_7820',2.34,6.45),(14.93,'IMG_7826',2.38,8.20)]   # v2.1: with his «اطلبه هلّق» (7.73–8.07)   # v2: his recorded order
+T=23.77+0.8; out=np.zeros(int(T*SR))
 def load(n,a,b):
     r=subprocess.run(['ffmpeg','-v','error','-ss',f'{a:.3f}','-to',f'{b:.3f}','-i',f'{B}/src/{n}.MOV','-ac','1','-ar',str(SR),'-af','highpass=f=80','-f','f32le','-'],capture_output=True,check=True).stdout
     return np.frombuffer(r,np.float32).astype(np.float64)

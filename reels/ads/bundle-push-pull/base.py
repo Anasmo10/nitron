@@ -13,7 +13,7 @@ def fr(n, s):
     d = P + n; ks = sorted(int(f[:5]) for f in os.listdir(d))
     k = int(np.clip(round(s * 29.97), ks[0], ks[-1]))
     if (n, k) not in _cache:
-        if len(_cache) > 300: _cache.clear()
+        if len(_cache) > 30: _cache.clear()     # 33 MB per frame: 300 frames killed a run (memory)
         im = cv2.imread(f'{d}/{k:05d}.png', cv2.IMREAD_UNCHANGED).astype(np.float32); a = im[..., 3:] / 255
         _cache[(n, k)] = np.dstack([im[..., :3] * a, a[..., 0]])
     return _cache[(n, k)]
