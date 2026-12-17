@@ -14,15 +14,15 @@ solution-aware ad; people who engaged see the product-aware ad with the offer an
 - A bottle sleeve at the front with a drawstring and a toggle. The bottle is **for illustration only** (their post says
   «القنينة للتوضيح»), so no ad may suggest a bottle comes with it.
 - A mesh side pocket; a zip-around main compartment with an inner pocket and an inner clip (keys).
-- Called «حقيبة مغناطيسية» (magnetic). **Unknown: where the magnet is and what it holds to** (a rack, a machine?). No ad
-  claims it sticks to anything until the client confirms it or a video shows it.
+- Magnetic: **it sticks to gym machines and racks** (client, 17 Dec: «بتلزق عالأجهزة»). Where the magnet sits on the bag
+  is still to be seen in the footage.
 - Unknown: price, colours, sizes.
 
 ## Hooks (Syrian dialect, a situation they live, no generic question)
 | | Problem | Solution | Product |
 |---|---|---|---|
 | Ad 1: the mess around the bench | «قنينتك عالأرض، موبايلك عالبنش، ومفتاحك ضايع بين الأوزان» | «غراضك لازم تكون جنبك وإنت عم تتمرن، بس مو مرمية» | «حقيبة نايترون: مكان للقنينة، جيب جانبي، وجيب ومشبك من جوّا» |
-| Ad 2: leaving the machine (only if the magnet holds to machines) | «رحت تجيب مي بين الجولات، رجعت لقيت حدا أخد الجهاز» | «خلّي غراضك معلّقة عالجهاز اللي عم تتمرن عليه» | «حقيبة نايترون المغناطيسية: بتلزق عالجهاز، وكل غراضك فيها» |
+| Ad 2: leaving the machine (magnet confirmed) | «رحت تجيب مي بين الجولات، رجعت لقيت حدا أخد الجهاز» | «خلّي غراضك معلّقة عالجهاز اللي عم تتمرن عليه» | «حقيبة نايترون المغناطيسية: بتلزق عالجهاز، وكل غراضك فيها» |
 
 ## Picking the footage (checklist)
 - Frame 0 already moving; the problem (or the bag, for the product hook) on screen inside the first second.
