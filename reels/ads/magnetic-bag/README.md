@@ -30,3 +30,15 @@ solution-aware ad; people who engaged see the product-aware ad with the offer an
   and the magnet holding (the shot that sells ad 2).
 - Sharp, steady, well lit, vertical or croppable to 9:16 with the bag inside Meta's safe zone (x 65–1015, y 269–1248).
 - Product images in the ad come from the client's photos, never a frame cut from the video.
+
+## Voiceover to record (a real voice, Ahmad; no AI voice), only needed if the footage has no speech
+Each ad = one hook (3 versions, one per awareness level) + the same body + the call to action. About 15 s.
+
+| | Problem hook | Solution hook | Product hook |
+|---|---|---|---|
+| Ad 1 | «قنينتك عالأرض، موبايلك عالبنش، ومفتاحك ضايع بين الأوزان» | «غراضك لازم تكون جنبك وإنت عم تتمرن، بس مو مرمية عالأرض» | «هي الحقيبة اللي بتلزق عالجهاز وبتلمّ كل غراضك» |
+| Ad 2 | «رحت تجيب مي بين الجولات، رجعت لقيت حدا أخد الجهاز» | «خلّي مَيّك وغراضك معلّقة عالجهاز اللي عم تتمرن عليه» | «حقيبة نايترون المغناطيسية: لزقها عالجهاز وكمّل تمرينك» |
+
+Body (both ads): «هي حقيبة نايترون المغناطيسية. بتلزق عالجهاز اللي عم تتمرن عليه، فيها مكان للقنينة، جيب جانبي، وجيب ومشبك
+للمفاتيح من جوّا.» · CTA: «ابعتلنا رسالة واطلبها هلّق.»
+Recording: a quiet room, the phone about 20 cm from the mouth, each line three times, one file per line, his normal pace.
