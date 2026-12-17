@@ -1,0 +1,32 @@
+# Nitron ad: the magnetic gym bag (حقيبة مغناطيسية), plan before the footage (17 Dec)
+
+The client sent six product posts (kept outside the repo: `work/bag/ref/`) and the structure the ads must follow. The videos
+come next; the client asked us to pick the most suitable ones.
+
+## The structure (client's diagram)
+Awareness matrix → each ad gets three hooks, one per awareness level: **Problem · Solution · Product** → **sequencing** →
+**buy the product**. Two tables in the diagram = two ads, each with its three hooks.
+Our reading of the sequencing (to confirm): cold audience sees the problem-aware ad; people who watched it see the
+solution-aware ad; people who engaged see the product-aware ad with the offer and the DM button.
+
+## What the product is (only what the client's images show)
+- A small black bag with a top handle and a D-ring for a strap.
+- A bottle sleeve at the front with a drawstring and a toggle. The bottle is **for illustration only** (their post says
+  «القنينة للتوضيح»), so no ad may suggest a bottle comes with it.
+- A mesh side pocket; a zip-around main compartment with an inner pocket and an inner clip (keys).
+- Called «حقيبة مغناطيسية» (magnetic). **Unknown: where the magnet is and what it holds to** (a rack, a machine?). No ad
+  claims it sticks to anything until the client confirms it or a video shows it.
+- Unknown: price, colours, sizes.
+
+## Hooks (Syrian dialect, a situation they live, no generic question)
+| | Problem | Solution | Product |
+|---|---|---|---|
+| Ad 1: the mess around the bench | «قنينتك عالأرض، موبايلك عالبنش، ومفتاحك ضايع بين الأوزان» | «غراضك لازم تكون جنبك وإنت عم تتمرن، بس مو مرمية» | «حقيبة نايترون: مكان للقنينة، جيب جانبي، وجيب ومشبك من جوّا» |
+| Ad 2: leaving the machine (only if the magnet holds to machines) | «رحت تجيب مي بين الجولات، رجعت لقيت حدا أخد الجهاز» | «خلّي غراضك معلّقة عالجهاز اللي عم تتمرن عليه» | «حقيبة نايترون المغناطيسية: بتلزق عالجهاز، وكل غراضك فيها» |
+
+## Picking the footage (checklist)
+- Frame 0 already moving; the problem (or the bag, for the product hook) on screen inside the first second.
+- Hands using it: the bottle sliding into the sleeve, the drawstring, the mesh pocket, the zip opening, keys on the clip,
+  and the magnet holding (the shot that sells ad 2).
+- Sharp, steady, well lit, vertical or croppable to 9:16 with the bag inside Meta's safe zone (x 65–1015, y 269–1248).
+- Product images in the ad come from the client's photos, never a frame cut from the video.
